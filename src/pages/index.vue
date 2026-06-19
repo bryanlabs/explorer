@@ -12,17 +12,29 @@ const dashboard = useDashboard();
 
 const keywords = ref('');
 const chains = computed(() => {
+  let result = Object.values(dashboard.chains);
+  
   if (keywords.value) {
     const lowercaseKeywords = keywords.value.toLowerCase();
-
-    return Object.values(dashboard.chains).filter(
+    result = result.filter(
       (x: ChainConfig) =>
         x.chainName.toLowerCase().indexOf(lowercaseKeywords) > -1 ||
         x.prettyName.toLowerCase().indexOf(lowercaseKeywords) > -1
     );
-  } else {
-    return Object.values(dashboard.chains);
   }
+
+  // Sort: Working (OK) first, then Failed/Unknown
+  return result.sort((a, b) => {
+      const statusA = a.status === 'OK' ? 0 : 1;
+      const statusB = b.status === 'OK' ? 0 : 1;
+      
+      if (statusA !== statusB) {
+          return statusA - statusB;
+      }
+      
+      // Secondary sort by name
+      return a.chainName.localeCompare(b.chainName);
+  });
 });
 
 // Featured chains section removed

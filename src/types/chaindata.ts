@@ -19,10 +19,10 @@ export enum EndpointType {
   // webgrpc
 }
 
-export interface Chain extends RegistryChain {}
-export interface Asset extends RegistryAsset {}
-export interface Endpoint extends RegistryEndPoint {}
-export interface DenomUnit extends RegistryDenomUnit {}
+export interface Chain extends RegistryChain { }
+export interface Asset extends RegistryAsset { }
+export interface Endpoint extends RegistryEndPoint { }
+export interface DenomUnit extends RegistryDenomUnit { }
 
 export interface LocalChainConfig {
   addr_prefix: string;
@@ -80,14 +80,14 @@ export interface DirectoryChainConfig {
   denom: string;
   display: string;
   explorers:
-    | {
-        name?: string | undefined;
-        kind?: string | undefined;
-        url?: string | undefined;
-        tx_page?: string | undefined;
-        account_page?: string | undefined;
-      }[]
-    | undefined;
+  | {
+    name?: string | undefined;
+    kind?: string | undefined;
+    url?: string | undefined;
+    tx_page?: string | undefined;
+    account_page?: string | undefined;
+  }[]
+  | undefined;
   height: number;
   image: string;
   name: string;
@@ -139,4 +139,5 @@ export interface ChainConfig {
     address_limit: number;
     fees: string;
   };
+  status?: string;
 }

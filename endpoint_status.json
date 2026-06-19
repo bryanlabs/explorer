@@ -1,0 +1,1072 @@
+[
+  {
+    "chain": "aaronetwork",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "acrechain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "agoric",
+    "status": "OK",
+    "endpoint": "https://agoric-api.polkachu.com/"
+  },
+  {
+    "chain": "aioz",
+    "status": "OK",
+    "endpoint": "https://lcd-dataseed.aioz.network/"
+  },
+  {
+    "chain": "akash",
+    "status": "OK",
+    "endpoint": "https://akash-mainnet-rest.cosmonautstakes.com/"
+  },
+  {
+    "chain": "allora",
+    "status": "OK",
+    "endpoint": "https://allora-api.mainnet.allora.network/"
+  },
+  {
+    "chain": "althea",
+    "status": "OK",
+    "endpoint": "https://althea.api.m.stavr.tech/"
+  },
+  {
+    "chain": "andromeda",
+    "status": "OK",
+    "endpoint": "https://andromeda.api.liveraven.net/"
+  },
+  {
+    "chain": "archway",
+    "status": "OK",
+    "endpoint": "https://api-archway.mzonder.com/"
+  },
+  {
+    "chain": "arkeo",
+    "status": "OK",
+    "endpoint": "https://api.arkeo.nodestake.org/"
+  },
+  {
+    "chain": "arkh",
+    "status": "OK",
+    "endpoint": "https://arkhadian-mainnet-api.bonynode.online/"
+  },
+  {
+    "chain": "assetmantle",
+    "status": "OK",
+    "endpoint": "https://rest.assetmantle.one/"
+  },
+  {
+    "chain": "atomone",
+    "status": "OK",
+    "endpoint": "https://m-atomone.api.utsa.tech/"
+  },
+  {
+    "chain": "aura",
+    "status": "OK",
+    "endpoint": "https://mainnet-aura-api.konsortech.xyz/"
+  },
+  {
+    "chain": "axelar",
+    "status": "OK",
+    "endpoint": "https://axelar-lcd.qubelabs.io/"
+  },
+  {
+    "chain": "axone",
+    "status": "OK",
+    "endpoint": "https://api.axone.citizenweb3.com/"
+  },
+  {
+    "chain": "babylon",
+    "status": "OK",
+    "endpoint": "https://babylon-api.polkachu.com/"
+  },
+  {
+    "chain": "bandchain",
+    "status": "OK",
+    "endpoint": "https://public.stakewolle.com/cosmos/bandchain/rest/"
+  },
+  {
+    "chain": "beezee",
+    "status": "OK",
+    "endpoint": "https://rest.getbze.com/"
+  },
+  {
+    "chain": "bitbadges",
+    "status": "OK",
+    "endpoint": "https://lcd.bitbadges.io/"
+  },
+  {
+    "chain": "bitcanna",
+    "status": "OK",
+    "endpoint": "https://bcna.api.arcturian.tech/"
+  },
+  {
+    "chain": "bitsong",
+    "status": "OK",
+    "endpoint": "https://bitsong.api.m.stavr.tech/"
+  },
+  {
+    "chain": "bitway",
+    "status": "OK",
+    "endpoint": "https://api.bitway.nodestake.org/"
+  },
+  {
+    "chain": "blockx",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "bluechip",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "bluzelle",
+    "status": "OK",
+    "endpoint": "https://b.client.sentry.net.bluzelle.com:1317/"
+  },
+  {
+    "chain": "bostrom",
+    "status": "OK",
+    "endpoint": "https://lcd.bostrom.cybernode.ai/"
+  },
+  {
+    "chain": "bouachain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "buycex",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "canto",
+    "status": "OK",
+    "endpoint": "https://canto-api.polkachu.com/"
+  },
+  {
+    "chain": "carbon",
+    "status": "OK",
+    "endpoint": "https://api.carbon.network/"
+  },
+  {
+    "chain": "celestia",
+    "status": "OK",
+    "endpoint": "https://celestia-api.stake-town.com/"
+  },
+  {
+    "chain": "chain4energy",
+    "status": "OK",
+    "endpoint": "https://c4e.api.m.stavr.tech/"
+  },
+  {
+    "chain": "cheqd",
+    "status": "OK",
+    "endpoint": "https://cheqd.srvs.vnodesv.net/rest/"
+  },
+  {
+    "chain": "chihuahua",
+    "status": "OK",
+    "endpoint": "https://rest-chihuahua.ecostake.com/"
+  },
+  {
+    "chain": "chimba",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "cifer",
+    "status": "OK",
+    "endpoint": "https://api.cifer.ai/"
+  },
+  {
+    "chain": "cnhostables",
+    "status": "OK",
+    "endpoint": "https://api-cnho.onenov.xyz/"
+  },
+  {
+    "chain": "comdex",
+    "status": "OK",
+    "endpoint": "https://comdex.api.m.stavr.tech/"
+  },
+  {
+    "chain": "commercionetwork",
+    "status": "OK",
+    "endpoint": "https://lcd-mainnet.commercio.network/"
+  },
+  {
+    "chain": "composable",
+    "status": "OK",
+    "endpoint": "https://composable.api.m.stavr.tech/"
+  },
+  {
+    "chain": "conscious",
+    "status": "OK",
+    "endpoint": "https://api.cvn.io/"
+  },
+  {
+    "chain": "coreum",
+    "status": "OK",
+    "endpoint": "https://public.stakewolle.com/cosmos/coreum/rest/"
+  },
+  {
+    "chain": "cosmoshub",
+    "status": "OK",
+    "endpoint": "https://api.cosmoshub-4.citizenweb3.com/"
+  },
+  {
+    "chain": "coss",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "crescent",
+    "status": "OK",
+    "endpoint": "https://crescent-api.polkachu.com/"
+  },
+  {
+    "chain": "cronos",
+    "status": "FAILED",
+    "error": "All endpoints failed"
+  },
+  {
+    "chain": "cryptoorgchain",
+    "status": "OK",
+    "endpoint": "https://rest-cryptoorgchain.ecostake.com/"
+  },
+  {
+    "chain": "decentr",
+    "status": "OK",
+    "endpoint": "https://decentr.api.m.stavr.tech/"
+  },
+  {
+    "chain": "desmos",
+    "status": "OK",
+    "endpoint": "https://api.mainnet.desmos.network/"
+  },
+  {
+    "chain": "dhealth",
+    "status": "OK",
+    "endpoint": "https://lcd.dhealth.com/"
+  },
+  {
+    "chain": "doravota",
+    "status": "OK",
+    "endpoint": "https://m-dora.api.utsa.tech/"
+  },
+  {
+    "chain": "dungeon",
+    "status": "OK",
+    "endpoint": "https://dungeon-wallet.api.quasarstaking.ai/"
+  },
+  {
+    "chain": "dydx",
+    "status": "OK",
+    "endpoint": "https://dydx-rest.kingnodes.com/"
+  },
+  {
+    "chain": "dymension",
+    "status": "OK",
+    "endpoint": "https://m-dymension.api.utsa.tech/"
+  },
+  {
+    "chain": "dyson",
+    "status": "OK",
+    "endpoint": "https://dyson-api.cogwheel.zone/"
+  },
+  {
+    "chain": "echelon",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "elys",
+    "status": "OK",
+    "endpoint": "https://elys.api.liveraven.net/"
+  },
+  {
+    "chain": "emoney",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "empowerchain",
+    "status": "OK",
+    "endpoint": "https://mainnet-empower-api.konsortech.xyz/"
+  },
+  {
+    "chain": "epix",
+    "status": "OK",
+    "endpoint": "https://api.epix.zone/"
+  },
+  {
+    "chain": "ethos",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "evmos",
+    "status": "OK",
+    "endpoint": "https://evmos-api.polkachu.com/"
+  },
+  {
+    "chain": "fandomchain",
+    "status": "OK",
+    "endpoint": "https://api.fandomchain.com/"
+  },
+  {
+    "chain": "fetchhub",
+    "status": "OK",
+    "endpoint": "https://api.fetchhub-4.fetch.aviaone.com/"
+  },
+  {
+    "chain": "finschia",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "firmachain",
+    "status": "OK",
+    "endpoint": "https://api.firmachain.chaintools.tech/"
+  },
+  {
+    "chain": "furya",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "fxcore",
+    "status": "FAILED",
+    "error": "All endpoints failed"
+  },
+  {
+    "chain": "galaxy",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "gateway",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "genesisl1",
+    "status": "OK",
+    "endpoint": "https://api.genesisl1.org/"
+  },
+  {
+    "chain": "ggezchain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "gitopia",
+    "status": "OK",
+    "endpoint": "http://gitopia-rpc.stakeangle.com:41317/"
+  },
+  {
+    "chain": "gonka",
+    "status": "OK",
+    "endpoint": "https://node2.gonka.ai:8443/chain-api/"
+  },
+  {
+    "chain": "govgen",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "gravitybridge",
+    "status": "OK",
+    "endpoint": "https://gravity-api.polkachu.com/"
+  },
+  {
+    "chain": "haqq",
+    "status": "OK",
+    "endpoint": "https://mainnet-haqq-api.konsortech.xyz/"
+  },
+  {
+    "chain": "heli",
+    "status": "OK",
+    "endpoint": "https://lcd.helichain.com/"
+  },
+  {
+    "chain": "highbury",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "hippoprotocol",
+    "status": "OK",
+    "endpoint": "https://api.hippo-protocol.com/"
+  },
+  {
+    "chain": "humans",
+    "status": "OK",
+    "endpoint": "http://65.21.46.90:5317/"
+  },
+  {
+    "chain": "idep",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "impacthub",
+    "status": "OK",
+    "endpoint": "https://impacthub.ixo.world/rest/"
+  },
+  {
+    "chain": "imversed",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "initia",
+    "status": "FAILED",
+    "error": "All endpoints failed"
+  },
+  {
+    "chain": "injective",
+    "status": "OK",
+    "endpoint": "https://injective-api.polkachu.com/"
+  },
+  {
+    "chain": "int3face",
+    "status": "OK",
+    "endpoint": "https://api.mainnet.int3face.zone/"
+  },
+  {
+    "chain": "intento",
+    "status": "OK",
+    "endpoint": "https://lcd-mainnet.intento.zone/"
+  },
+  {
+    "chain": "irisnet",
+    "status": "OK",
+    "endpoint": "https://mainnet-iris-api.konsortech.xyz/"
+  },
+  {
+    "chain": "jackal",
+    "status": "OK",
+    "endpoint": "https://public.stakewolle.com/cosmos/jackal/rest/"
+  },
+  {
+    "chain": "joltify",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "juno",
+    "status": "OK",
+    "endpoint": "https://juno.api.m.stavr.tech/"
+  },
+  {
+    "chain": "kava",
+    "status": "OK",
+    "endpoint": "https://api.kava.nodestake.org/"
+  },
+  {
+    "chain": "kichain",
+    "status": "OK",
+    "endpoint": "https://kichain-api.polkachu.com/"
+  },
+  {
+    "chain": "kimanetwork",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "konstellation",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "kopi",
+    "status": "OK",
+    "endpoint": "https://kopi-rest.cosmoscan.com/"
+  },
+  {
+    "chain": "kudora",
+    "status": "OK",
+    "endpoint": "https://api.kudora.org/"
+  },
+  {
+    "chain": "kujira",
+    "status": "OK",
+    "endpoint": "https://kujira.ibs.team/api/"
+  },
+  {
+    "chain": "kyve",
+    "status": "OK",
+    "endpoint": "https://kyve.api.liveraven.net/"
+  },
+  {
+    "chain": "lambda",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "lava",
+    "status": "OK",
+    "endpoint": "https://lava.api.liveraven.net/"
+  },
+  {
+    "chain": "lefeef",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "likecoin",
+    "status": "OK",
+    "endpoint": "https://like.api.m.stavr.tech/"
+  },
+  {
+    "chain": "logos",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "lombardledger",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "loop",
+    "status": "OK",
+    "endpoint": "https://api.loop.pfc.zone/"
+  },
+  {
+    "chain": "lorenzo",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "loyal",
+    "status": "OK",
+    "endpoint": "https://loyal-api.polkachu.com/"
+  },
+  {
+    "chain": "lumera",
+    "status": "OK",
+    "endpoint": "https://lumera.ibs.team/api/"
+  },
+  {
+    "chain": "lumnetwork",
+    "status": "OK",
+    "endpoint": "https://lum-rest.stakerhouse.com/"
+  },
+  {
+    "chain": "mande",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "manifest",
+    "status": "OK",
+    "endpoint": "https://nodes.liftedinit.app/manifest/api/"
+  },
+  {
+    "chain": "mantrachain",
+    "status": "OK",
+    "endpoint": "https://mantra-mainnet-api.itrocket.net/"
+  },
+  {
+    "chain": "mayachain",
+    "status": "OK",
+    "endpoint": "https://mayanode.mayachain.info/"
+  },
+  {
+    "chain": "medasdigital",
+    "status": "OK",
+    "endpoint": "https://lcd.medas-digital.io:1317/"
+  },
+  {
+    "chain": "meme",
+    "status": "OK",
+    "endpoint": "https://meme.api.m.stavr.tech/"
+  },
+  {
+    "chain": "migaloo",
+    "status": "OK",
+    "endpoint": "https://migaloo-api.polkachu.com/"
+  },
+  {
+    "chain": "milkyway",
+    "status": "OK",
+    "endpoint": "https://lcd.mainnet.milkyway.zone/"
+  },
+  {
+    "chain": "mises",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "mtgbp",
+    "status": "OK",
+    "endpoint": "https://lcd.mtgbp.com/"
+  },
+  {
+    "chain": "mun",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "mythos",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "neura",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "neutaro",
+    "status": "OK",
+    "endpoint": "https://api3.neutaro.io/"
+  },
+  {
+    "chain": "neutron",
+    "status": "OK",
+    "endpoint": "https://api.neutron.quokkastake.io/"
+  },
+  {
+    "chain": "nibiru",
+    "status": "OK",
+    "endpoint": "https://nibiru.api.liveraven.net/"
+  },
+  {
+    "chain": "nillion",
+    "status": "OK",
+    "endpoint": "https://api.nillion.nodestake.org/"
+  },
+  {
+    "chain": "nim",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "noble",
+    "status": "OK",
+    "endpoint": "https://noble-rest.owallet.io/"
+  },
+  {
+    "chain": "nolus",
+    "status": "OK",
+    "endpoint": "https://nolus.api.liveraven.net/"
+  },
+  {
+    "chain": "nomic",
+    "status": "FAILED",
+    "error": "All endpoints failed"
+  },
+  {
+    "chain": "nyx",
+    "status": "OK",
+    "endpoint": "https://api.nymtech.net/"
+  },
+  {
+    "chain": "octa",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "odin",
+    "status": "OK",
+    "endpoint": "https://odin.api.m.stavr.tech/"
+  },
+  {
+    "chain": "okexchain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "omniflixhub",
+    "status": "OK",
+    "endpoint": "https://omniflix.api.staking-explorer.com/"
+  },
+  {
+    "chain": "onex",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "onomy",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "opct",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "optio",
+    "status": "OK",
+    "endpoint": "https://api.optio.zone/"
+  },
+  {
+    "chain": "oraichain",
+    "status": "OK",
+    "endpoint": "https://api-orai.blockval.io/"
+  },
+  {
+    "chain": "osmosis",
+    "status": "OK",
+    "endpoint": "https://api.osmosis.citizenweb3.com/"
+  },
+  {
+    "chain": "paloma",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "panacea",
+    "status": "OK",
+    "endpoint": "https://api.gopanacea.org/"
+  },
+  {
+    "chain": "passage",
+    "status": "OK",
+    "endpoint": "https://passage-rest.stakerhouse.com/"
+  },
+  {
+    "chain": "paxi",
+    "status": "OK",
+    "endpoint": "https://mainnet-lcd.paxinet.io/"
+  },
+  {
+    "chain": "persistence",
+    "status": "OK",
+    "endpoint": "https://persistence-mainnet-rest.cosmonautstakes.com/"
+  },
+  {
+    "chain": "planq",
+    "status": "OK",
+    "endpoint": "https://mainnet-planq-api.konsortech.xyz/"
+  },
+  {
+    "chain": "pocket",
+    "status": "OK",
+    "endpoint": "https://shannon-grove-api.mainnet.poktroll.com/"
+  },
+  {
+    "chain": "point",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "provenance",
+    "status": "OK",
+    "endpoint": "https://api-provenance.takeshi.team/"
+  },
+  {
+    "chain": "pryzm",
+    "status": "OK",
+    "endpoint": "https://api.pryzm.zone/"
+  },
+  {
+    "chain": "pundix",
+    "status": "OK",
+    "endpoint": "https://px-rest.pundix.com/"
+  },
+  {
+    "chain": "pylons",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "qfs",
+    "status": "OK",
+    "endpoint": "https://lcd.qfsone.com/"
+  },
+  {
+    "chain": "quasar",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "qubetics",
+    "status": "OK",
+    "endpoint": "https://swagger.node.veritics.ch/"
+  },
+  {
+    "chain": "quicksilver",
+    "status": "OK",
+    "endpoint": "https://quicksilver.tdrsys.com/"
+  },
+  {
+    "chain": "qwoyn",
+    "status": "OK",
+    "endpoint": "https://qwoyn.api.m.stavr.tech/"
+  },
+  {
+    "chain": "realio",
+    "status": "OK",
+    "endpoint": "https://realio.api.m.stavr.tech/"
+  },
+  {
+    "chain": "rebus",
+    "status": "OK",
+    "endpoint": "https://rebus.api.liveraven.net/"
+  },
+  {
+    "chain": "regen",
+    "status": "OK",
+    "endpoint": "https://rest-regen.ecostake.com/"
+  },
+  {
+    "chain": "rizon",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "routerchain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "saga",
+    "status": "OK",
+    "endpoint": "https://saga-api.stakeandrelax.net/"
+  },
+  {
+    "chain": "scorum",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "secretnetwork",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "seda",
+    "status": "OK",
+    "endpoint": "https://seda-api.stakeandrelax.net/"
+  },
+  {
+    "chain": "sei",
+    "status": "OK",
+    "endpoint": "https://rest.sei-apis.com/"
+  },
+  {
+    "chain": "self",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "sentinel",
+    "status": "OK",
+    "endpoint": "https://api-sentinel.chainvibes.com/"
+  },
+  {
+    "chain": "sge",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "shareledger",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "shentu",
+    "status": "OK",
+    "endpoint": "https://shentu-api.panthea.eu/"
+  },
+  {
+    "chain": "shido",
+    "status": "OK",
+    "endpoint": "https://rest.mavnode.io/"
+  },
+  {
+    "chain": "sidechain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "sifchain",
+    "status": "OK",
+    "endpoint": "https://sifchain.api.m.stavr.tech/"
+  },
+  {
+    "chain": "six",
+    "status": "OK",
+    "endpoint": "https://sixnet-api.sixprotocol.net/"
+  },
+  {
+    "chain": "sommelier",
+    "status": "OK",
+    "endpoint": "https://sommelier-api.polkachu.com/"
+  },
+  {
+    "chain": "source",
+    "status": "OK",
+    "endpoint": "https://rest.source.tcnetwork.io/"
+  },
+  {
+    "chain": "stafihub",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "stargaze",
+    "status": "OK",
+    "endpoint": "https://rest.stargaze-apis.com/"
+  },
+  {
+    "chain": "starname",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "stratos",
+    "status": "OK",
+    "endpoint": "https://stratos-api.noders.services/"
+  },
+  {
+    "chain": "stride",
+    "status": "OK",
+    "endpoint": "https://stride-api.stakeandrelax.net/"
+  },
+  {
+    "chain": "sunrise",
+    "status": "OK",
+    "endpoint": "https://rest.sunrise.tcnetwork.io/"
+  },
+  {
+    "chain": "symphony",
+    "status": "OK",
+    "endpoint": "https://api-main-symphony.vinjan.xyz/"
+  },
+  {
+    "chain": "synternet",
+    "status": "OK",
+    "endpoint": "https://api.synternet.com/"
+  },
+  {
+    "chain": "taketitan",
+    "status": "OK",
+    "endpoint": "https://lcd.taketitan.com/"
+  },
+  {
+    "chain": "tenet",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "teritori",
+    "status": "OK",
+    "endpoint": "https://api.teritori.silentvalidator.com/"
+  },
+  {
+    "chain": "terpnetwork",
+    "status": "OK",
+    "endpoint": "https://terp-mainnet-api.itrocket.net/"
+  },
+  {
+    "chain": "terra",
+    "status": "OK",
+    "endpoint": "https://lcd.terra-classic.hexxagon.io/"
+  },
+  {
+    "chain": "terra2",
+    "status": "OK",
+    "endpoint": "https://terra2.tdrsys.com/"
+  },
+  {
+    "chain": "tgrade",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "thorchain",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "titan",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "umee",
+    "status": "OK",
+    "endpoint": "https://api-umee.mzonder.com/"
+  },
+  {
+    "chain": "unicorn",
+    "status": "FAILED",
+    "error": "No REST endpoints defined"
+  },
+  {
+    "chain": "unification",
+    "status": "OK",
+    "endpoint": "https://rest.unification.io/"
+  },
+  {
+    "chain": "union",
+    "status": "OK",
+    "endpoint": "https://union-api.polkachu.com/"
+  },
+  {
+    "chain": "ununifi",
+    "status": "OK",
+    "endpoint": "https://a.lcd.ununifi.cauchye.net:1318/"
+  },
+  {
+    "chain": "uptick",
+    "status": "OK",
+    "endpoint": "https://uptick.api.m.stavr.tech/"
+  },
+  {
+    "chain": "vector",
+    "status": "OK",
+    "endpoint": "https://archive-api-vector-1.seraphim.zone/"
+  },
+  {
+    "chain": "wardenprotocol",
+    "status": "OK",
+    "endpoint": "https://api.wardenprotocol.org/"
+  },
+  {
+    "chain": "xarchain",
+    "status": "OK",
+    "endpoint": "https://cosmos01-testnet.arcana.network/"
+  },
+  {
+    "chain": "xion",
+    "status": "OK",
+    "endpoint": "https://api.xion.nodestake.org/"
+  },
+  {
+    "chain": "xpla",
+    "status": "OK",
+    "endpoint": "https://xpla.api.m.stavr.tech/"
+  },
+  {
+    "chain": "xrplevm",
+    "status": "OK",
+    "endpoint": "https://api.xrpl.cumulo.org.es/"
+  },
+  {
+    "chain": "zenrock",
+    "status": "OK",
+    "endpoint": "https://api.zenrock.nodestake.org/"
+  },
+  {
+    "chain": "zetachain",
+    "status": "OK",
+    "endpoint": "https://zetachain.blockpi.network/lcd/v1/public/"
+  },
+  {
+    "chain": "zigchain",
+    "status": "OK",
+    "endpoint": "https://public-zigchain-lcd.numia.xyz/"
+  }
+]

@@ -66,7 +66,7 @@ export function convertFromLocal(lc: LocalChainConfig): ChainConfig {
   return conf;
 }
 
-export function convertFromDirectory(source: DirectoryChainConfig): ChainConfig {
+export function convertFromDirectory(source: DirectoryChainConfig, manifest?: Record<string, string>): ChainConfig {
   const conf = {} as ChainConfig;
   (conf.assets = source.assets),
     (conf.bech32Prefix = source.bech32_prefix),
@@ -79,14 +79,14 @@ export function convertFromDirectory(source: DirectoryChainConfig): ChainConfig 
       cosmosSdk: source.versions?.cosmos_sdk_version || '',
       tendermint: source.versions?.tendermint_version || '',
     }),
-    (conf.logo = pathConvert(source.image));
+    (conf.logo = pathConvert(source.image, source.chain_name, manifest));
   conf.endpoints = source.best_apis;
   return conf;
 }
 
-function pathConvert(path: string | undefined) {
-  if (path) {
-    path = path.replace('https://raw.githubusercontent.com/cosmos/chain-registry/master', 'https://registry.ping.pub');
+function pathConvert(path: string | undefined, chainName?: string, manifest?: Record<string, string>) {
+  if (manifest && chainName && manifest[chainName]) {
+    return manifest[chainName];
   }
   return path || '';
 }
@@ -94,10 +94,10 @@ function pathConvert(path: string | undefined) {
 export function getLogo(
   conf:
     | {
-        svg?: string;
-        png?: string;
-        jpeg?: string;
-      }
+      svg?: string;
+      png?: string;
+      jpeg?: string;
+    }
     | undefined
 ) {
   if (conf) {
@@ -147,6 +147,7 @@ export const useDashboard = defineStore('dashboard', {
       chains: {} as Record<string, ChainConfig>,
       prices: {} as Record<string, any>,
       coingecko: {} as Record<string, { coinId: string; exponent: number; symbol: string }>,
+      chainStatus: {} as Record<string, string>,
     };
   },
   getters: {
@@ -157,7 +158,7 @@ export const useDashboard = defineStore('dashboard', {
   actions: {
     async initial() {
       await this.loadingFromLocal();
-      //await this.loadingFromRegistry()
+      await this.loadingFromRegistry();
     },
     loadingPrices() {
       const coinIds = [] as string[];
@@ -189,15 +190,39 @@ export const useDashboard = defineStore('dashboard', {
       });
     },
     async loadingFromRegistry() {
-      if (this.status === LoadingStatus.Empty) {
-        this.status = LoadingStatus.Loading;
-        get(this.source).then((res: { chains: DirectoryChainConfig[] }) => {
-          res.chains.forEach((x: DirectoryChainConfig) => {
-            this.chains[x.chain_name] = convertFromDirectory(x);
-          });
-          this.status = LoadingStatus.Loaded;
-        });
+      // if (this.status === LoadingStatus.Empty) {
+      this.status = LoadingStatus.Loading;
+
+      // Load manifest
+      let manifest: Record<string, string> = {};
+      try {
+        const res = await get('/logos/manifest.json');
+        manifest = res;
+      } catch (e) {
+        console.error('Failed to load logo manifest', e);
       }
+
+      // Load chain status
+      let chainStatus: Record<string, string> = {};
+      try {
+        const res = await get('/chain-status.json');
+        chainStatus = res;
+        this.chainStatus = chainStatus;
+      } catch (e) {
+        console.error('Failed to load chain status', e);
+      }
+
+      get(this.source).then((res: { chains: DirectoryChainConfig[] }) => {
+        res.chains.forEach((x: DirectoryChainConfig) => {
+          this.chains[x.chain_name] = convertFromDirectory(x, manifest);
+          // Inject status into chain config if needed, or just use state
+          if (this.chainStatus[x.chain_name]) {
+            this.chains[x.chain_name].status = this.chainStatus[x.chain_name];
+          }
+        });
+        this.status = LoadingStatus.Loaded;
+      });
+      // }
     },
     async loadingFromLocal() {
       if (window.location.hostname.search('testnet') > -1) {
