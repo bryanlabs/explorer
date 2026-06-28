@@ -138,7 +138,9 @@ export enum LoadingStatus {
 
 export const useDashboard = defineStore('dashboard', {
   state: () => {
-    const favMap = JSON.parse(localStorage.getItem('favoriteMap') || '{"cosmos":true, "osmosis":true}');
+    const isTestnet = window.location.hostname.search('testnet') > -1;
+    const defaultFav = isTestnet ? '{"cosmoshub-testnet":true}' : '{"cosmoshub":true}';
+    const favMap = JSON.parse(localStorage.getItem('favoriteMap') || defaultFav);
     return {
       status: LoadingStatus.Empty,
       source: ConfigSource.MainnetCosmosDirectory,
@@ -158,7 +160,6 @@ export const useDashboard = defineStore('dashboard', {
   actions: {
     async initial() {
       await this.loadingFromLocal();
-      await this.loadingFromRegistry();
     },
     loadingPrices() {
       const coinIds = [] as string[];

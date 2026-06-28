@@ -6,7 +6,7 @@ import { computed, onMounted, ref } from 'vue';
 
 import { fromBase64, toHex } from '@cosmjs/encoding';
 
-import nameMatcha from '@leapwallet/name-matcha';
+import { registry as nameMatcha } from '@leapwallet/name-matcha';
 
 const chainStore = useBlockchain();
 const props = defineProps(['value']);

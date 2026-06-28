@@ -1,5 +1,6 @@
 {
-    "chain_name": "gaia",
+    "chain_name": "cosmoshub",
+    "registry_name": "Cosmos Hub",
     "coingecko": "cosmos",
     "api": ["https://gaia-api.bryanlabs.net"],
     "rpc": ["https://gaia-rpc.bryanlabs.net"],
@@ -8,13 +9,13 @@
     "coin_type": "118",
     "min_tx_fee": "5000",
     "addr_prefix": "cosmos",
-    "logo": "https://bryanlabs-public.s3.amazonaws.com/thornode/logos/gaia-atom.png",
-    "theme_color": "#1a1a1a",
+    "logo": "/gaia-atom.png",
+    "theme_color": "#5E72E4",
     "assets": [{
         "base": "uatom",
         "symbol": "ATOM",
         "exponent": "6",
         "coingecko_id": "cosmos",
-        "logo": "https://bryanlabs-public.s3.amazonaws.com/thornode/logos/gaia-atom.png"
+        "logo": "/gaia-atom.png"
     }]
 }

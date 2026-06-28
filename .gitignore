@@ -4,5 +4,10 @@ yarn-error.log
 dist
 .idea
 
+.env
+.env.local
+.env*.local
 .env*
 !.env.example
+
+.claude/

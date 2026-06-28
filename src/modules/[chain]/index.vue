@@ -11,6 +11,7 @@ import { computed } from '@vue/reactivity';
 import CardStatisticsVertical from '@/components/CardStatisticsVertical.vue';
 import ProposalListItem from '@/components/ProposalListItem.vue';
 import ArrayObjectElement from '@/components/dynamic/ArrayObjectElement.vue';
+import SupplyStakingInsights from '@/components/SupplyStakingInsights.vue';
 
 const props = defineProps(['chain']);
 
@@ -127,7 +128,7 @@ const amount = computed({
           <div class="text-xs mt-2">
             {{ $t('index.rank') }}:
             <div
-              class="badge text-xs badge-error bg-[#fcebea] dark:bg-[#41384d] text-red-400"
+              class="badge text-xs badge-error bg-[#fcebea] dark:bg-[#2a2b3d] text-red-400"
             >
               #{{ coinInfo.market_cap_rank }}
             </div>
@@ -138,7 +139,7 @@ const amount = computed({
               v-for="(item, index) of comLinks"
               :key="index"
               :href="item.href"
-              class="link link-primary px-2 py-1 rounded-sm no-underline hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 flex items-center"
+              class="link link-primary px-2 py-1 rounded-sm no-underline hover:text-primary hover:bg-gray-100 dark:hover:bg-[#2a2b3d] flex items-center"
             >
               <Icon :icon="item?.icon" />
               <span class="ml-1 text-sm uppercase">{{ item?.name }}</span>
@@ -149,7 +150,7 @@ const amount = computed({
             <div class="dropdown dropdown-hover w-full">
               <label>
                 <div
-                  class="bg-gray-100 dark:bg-[#384059] flex items-center justify-between px-4 py-2 cursor-pointer rounded"
+                  class="bg-gray-100 dark:bg-[#2a2b3d] flex items-center justify-between px-4 py-2 cursor-pointer rounded"
                 >
                   <div>
                     <div
@@ -176,7 +177,7 @@ const amount = computed({
               </label>
               <div class="dropdown-content pt-1">
                 <div class="h-64 overflow-auto w-full shadow rounded">
-                  <ul class="menu w-full bg-gray-100 rounded dark:bg-[#384059]">
+                  <ul class="menu w-full bg-gray-100 rounded dark:bg-[#2a2b3d]">
                     <li
                       v-for="(item, index) in store.coinInfo.tickers"
                       :key="index"
@@ -298,7 +299,7 @@ const amount = computed({
           <PriceMarketChart />
         </div>
       </div>
-      <div class="h-[1px] w-full bg-gray-100 dark:bg-[#384059]"></div>
+      <div class="h-[1px] w-full bg-gray-100 dark:bg-[#2a2b3d]"></div>
       <div class="max-h-[250px] overflow-auto p-4 text-sm">
         <MdEditor
           :model-value="coinInfo.description?.en"
@@ -308,7 +309,7 @@ const amount = computed({
       <div class="mx-4 flex flex-wrap items-center">
         <div
           v-for="tag in coinInfo.categories"
-          class="mr-2 mb-4 text-xs bg-gray-100 dark:bg-[#384059] px-3 rounded-full py-1"
+          class="mr-2 mb-4 text-xs bg-gray-100 dark:bg-[#2a2b3d] px-3 rounded-full py-1"
         >
           {{ tag }}
         </div>
@@ -320,6 +321,8 @@ const amount = computed({
         <CardStatisticsVertical v-bind="item" />
       </div>
     </div>
+
+    <SupplyStakingInsights />
 
     <div
       v-if="blockchain.supportModule('governance')"
@@ -352,28 +355,28 @@ const amount = computed({
       <div
         class="grid grid-cols-1 md:!grid-cols-4 auto-cols-auto gap-4 px-4 pb-6"
       >
-        <div class="bg-gray-100 dark:bg-[#373f59] rounded-sm px-4 py-3">
+        <div class="bg-gray-100 dark:bg-[#2a2b3d] rounded-sm px-4 py-3">
           <div class="text-sm mb-1">{{ $t('account.balance') }}</div>
           <div class="text-lg font-semibold text-main">
             {{ format.formatToken(walletStore.balanceOfStakingToken) }}
           </div>
           <div class="text-sm" :class="color">${{ format.tokenValue(walletStore.balanceOfStakingToken) }}</div>
         </div>
-        <div class="bg-gray-100 dark:bg-[#373f59] rounded-sm px-4 py-3">
+        <div class="bg-gray-100 dark:bg-[#2a2b3d] rounded-sm px-4 py-3">
           <div class="text-sm mb-1">{{ $t('module.staking') }}</div>
           <div class="text-lg font-semibold text-main">
             {{ format.formatToken(walletStore.stakingAmount) }}
           </div>
           <div class="text-sm" :class="color">${{ format.tokenValue(walletStore.stakingAmount) }}</div>
         </div>
-        <div class="bg-gray-100 dark:bg-[#373f59] rounded-sm px-4 py-3">
+        <div class="bg-gray-100 dark:bg-[#2a2b3d] rounded-sm px-4 py-3">
           <div class="text-sm mb-1">{{ $t('index.reward') }}</div>
           <div class="text-lg font-semibold text-main">
             {{ format.formatToken(walletStore.rewardAmount) }}
           </div>
           <div class="text-sm" :class="color">${{ format.tokenValue(walletStore.rewardAmount) }}</div>
         </div>
-        <div class="bg-gray-100 dark:bg-[#373f59] rounded-sm px-4 py-3">
+        <div class="bg-gray-100 dark:bg-[#2a2b3d] rounded-sm px-4 py-3">
           <div class="text-sm mb-1">{{ $t('index.unbonding') }}</div>
           <div class="text-lg font-semibold text-main">
             {{ format.formatToken(walletStore.unbondingAmount) }}

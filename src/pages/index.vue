@@ -45,12 +45,14 @@ const chainStore = useBlockchain();
   <div class="">
     <div class="flex md:!flex-row flex-col items-center justify-center mb-6 mt-14 gap-2">
       <img class="w-20 h-auto" src="/bryanlabs-logo-transparent.png" alt="BryanLabs Logo" />
-      <h1 class="text-primary dark:invert text-3xl md:!text-6xl font-bold">
+      <h1 class="text-3xl md:!text-6xl font-bold bg-gradient-to-r from-[#60a5fa] to-[#8b5cf6] bg-clip-text text-transparent">
         Bryanlabs Infrastructure
       </h1>
     </div>
     <div class="text-center text-base">
-      <span class="inline-block bg-bryanlabs-green text-white rounded px-3 py-1 mb-2 font-semibold">Blockchain explorer for cosmos chains.</span>
+      <span class="inline-block bg-bryanlabs-gradient text-white rounded px-3 py-1 mb-2 font-semibold"
+        >Cosmos Hub explorer by Bryanlabs.</span
+      >
     </div>
     <div v-if="dashboard.status !== LoadingStatus.Loaded" class="flex justify-center">
       <progress class="progress progress-info w-80 h-1"></progress>
@@ -76,6 +78,6 @@ const chainStore = useBlockchain();
 
 <style scoped>
 .logo path {
-  fill: #171d30;
+  fill: #1a1b26;
 }
 </style>

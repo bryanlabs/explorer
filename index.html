@@ -3,12 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ping Dashboard - Cosmos Blockchain Explorer And Web Wallet</title>
+    <title>Bryanlabs Explorer</title>
     <meta
       name="description"
-      content="Ping Dashboard is a block explorer/web wallet for blockchains built on Cosmos SDK, Cosmoshub, Osmosis, Juno, Evmos, Injective, Canto and 70+ blockchains listed on ping.pub"
+      content="Bryanlabs Explorer is a Cosmos Hub block explorer and web wallet operated by Bryanlabs, with validator analytics and supply and staking insights."
     />
+    <meta name="theme-color" content="#1a1b26" />
+    <link rel="apple-touch-icon" href="/favicon-32x32.png" />
+    <link rel="canonical" href="https://explore.bryanlabs.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bryanlabs Explorer" />
+    <meta property="og:title" content="Bryanlabs Explorer" />
+    <meta
+      property="og:description"
+      content="Cosmos Hub block explorer and web wallet by Bryanlabs, with validator analytics and supply and staking insights."
+    />
+    <meta property="og:url" content="https://explore.bryanlabs.net/" />
+    <meta property="og:image" content="https://explore.bryanlabs.net/bryanlabs_banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bryanlabs Explorer" />
+    <meta
+      name="twitter:description"
+      content="Cosmos Hub block explorer and web wallet by Bryanlabs."
+    />
+    <meta name="twitter:image" content="https://explore.bryanlabs.net/bryanlabs_banner.png" />
     <link rel="stylesheet" type="text/css" href="/loader.css" />
   </head>
   <body>
@@ -25,27 +45,5 @@
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-SSBKVF3GMX"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      // Set default consent to 'denied' as a placeholder
-      // Determine actual values based on your own requirements
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-      });
-      gtag('config', 'G-SSBKVF3GMX');
-    </script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@ping-pub/widget@latest/dist/widget.min.js"></script>
   </body>
 </html>

@@ -39,14 +39,14 @@ function metaItem(metadata: string | undefined): { title: string; summary: strin
 }
 </script>
 <template>
-  <div class="bg-white dark:bg-[#28334e] rounded text-sm">
+  <div class="bg-white dark:bg-[#242538] rounded text-sm">
     <table class="table-compact w-full table-fixed hidden lg:!table">
       <tbody>
         <tr v-for="(item, index) in proposals?.proposals" :key="index">
           <td class="px-4 w-20">
             <label
               for="proposal-detail-modal"
-              class="text-main text-base hover:text-indigo-400 cursor-pointer"
+              class="text-main text-base hover:text-[#60a5fa] cursor-pointer"
               @click="proposalInfo = item"
             >
               #{{ item?.proposal_id }}</label
@@ -56,7 +56,7 @@ function metaItem(metadata: string | undefined): { title: string; summary: strin
             <div>
               <RouterLink
                 :to="`/${chain.chainName}/gov/${item?.proposal_id}`"
-                class="text-main text-base mb-1 block hover:text-indigo-400 truncate"
+                class="text-main text-base mb-1 block hover:text-[#60a5fa] truncate"
               >
                 {{
                   item?.content?.title ||
@@ -134,13 +134,13 @@ function metaItem(metadata: string | undefined): { title: string; summary: strin
 
     <div class="lg:!hidden">
       <div v-for="(item, index) in proposals?.proposals" :key="index" class="px-4 py-4">
-        <div class="text-main text-base mb-1 flex justify-between hover:text-indigo-400">
+        <div class="text-main text-base mb-1 flex justify-between hover:text-[#60a5fa]">
           <RouterLink :to="`/${chain.chainName}/gov/${item?.proposal_id}`" class="flex-1 w-0 truncate mr-4">{{
             item?.content?.title || item?.title || metaItem(item?.metadata)?.title
           }}</RouterLink>
           <label
             for="proposal-detail-modal"
-            class="text-main text-base hover:text-indigo-400 cursor-pointer"
+            class="text-main text-base hover:text-[#60a5fa] cursor-pointer"
             @click="proposalInfo = item"
           >
             #{{ item?.proposal_id }}</label

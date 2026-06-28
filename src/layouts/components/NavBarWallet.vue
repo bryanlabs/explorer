@@ -71,7 +71,7 @@ const params = computed(() => {
       <div>
         <a
           v-if="walletStore.currentAddress"
-          class="block py-2 px-2 hover:bg-gray-100 dark:hover:bg-[#353f5a] rounded cursor-pointer"
+          class="block py-2 px-2 hover:bg-gray-100 dark:hover:bg-[#2a2b3d] rounded cursor-pointer"
           style="overflow-wrap: anywhere"
           @click="copyAdress(walletStore.currentAddress)"
         >
@@ -95,7 +95,7 @@ const params = computed(() => {
         <div v-if="walletStore.currentAddress" class="divider mt-1 mb-1"></div>
         <a
           v-if="walletStore.currentAddress"
-          class="block py-2 px-2 hover:bg-gray-100 dark:hover:bg-[#353f5a] rounded cursor-pointer"
+          class="block py-2 px-2 hover:bg-gray-100 dark:hover:bg-[#2a2b3d] rounded cursor-pointer"
           @click="walletStore.disconnect()"
           >Disconnect</a
         >

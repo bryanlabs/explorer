@@ -28,12 +28,12 @@ function changeEndpoint(item: Endpoint) {
       <div class="flex-1 w-0">
         <div
           :key="baseStore.latest?.block?.header?.height || chainStore.chainName || ''"
-          class="capitalize whitespace-nowrap text-base font-semibold text-gray-600 dark:text-gray-200 hidden md:!block"
+          class="whitespace-nowrap text-base font-semibold text-gray-600 dark:text-gray-200 hidden md:!block"
         >
           {{
             baseStore.latest?.block?.header?.height
               ? `#${baseStore.latest.block.header.height}`
-              : chainStore.chainName || ''
+              : chainStore.current?.prettyName || chainStore.chainName || ''
           }}
           <span class="text-error">{{ baseStore.connected ? '' : 'disconnected' }}</span>
         </div>
@@ -47,7 +47,7 @@ function changeEndpoint(item: Endpoint) {
       <div class="px-4 py-2 text-sm text-gray-400" v-if="chainStore.current?.endpoints?.rest">Rest Endpoint</div>
       <div
         v-for="(item, index) in chainStore.current?.endpoints?.rest"
-        class="px-4 py-2 w-full hover:bg-gray-100 dark:hover:bg-[#384059] cursor-pointer"
+        class="px-4 py-2 w-full hover:bg-gray-100 dark:hover:bg-[#2a2b3d] cursor-pointer"
         :key="index"
         @click="changeEndpoint(item)"
       >

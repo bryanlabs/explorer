@@ -3,8 +3,10 @@ import { useBaseStore, useBlockchain, useFormatter, useMintStore, useStakingStor
 import { computed } from '@vue/reactivity';
 import { onMounted, ref } from 'vue';
 import { Icon } from '@iconify/vue';
-import type { Key, SlashingParam, Validator } from '@/types';
+import type { Key, SigningInfo, SlashingParam, Validator } from '@/types';
 import { formatSeconds } from '@/libs/utils';
+import { consensusPubkeyToHexAddress, valconsToBase64 } from '@/libs';
+import { fromHex, toBase64 } from '@cosmjs/encoding';
 import { diff } from 'semver';
 
 const staking = useStakingStore();
@@ -21,6 +23,7 @@ const yesterday = ref({} as Record<string, number>);
 const tab = ref('active');
 const unbondList = ref([] as Validator[]);
 const slashing = ref({} as SlashingParam);
+const signingInfo = ref({} as Record<string, SigningInfo>);
 
 onMounted(() => {
   staking.fetchUnbondingValdiators().then((res) => {
@@ -32,6 +35,105 @@ onMounted(() => {
   chainStore.rpc.getSlashingParams().then((res) => {
     slashing.value = res.params;
   });
+  // Validator analytics: signing info powers uptime and missed-block stats.
+  // Degrades gracefully when the endpoint is unavailable.
+  chainStore.rpc
+    .getSlashingSigningInfos()
+    .then((res) => {
+      const map = {} as Record<string, SigningInfo>;
+      res.info?.forEach((i) => {
+        map[valconsToBase64(i.address)] = i;
+      });
+      signingInfo.value = map;
+    })
+    .catch(() => {
+      signingInfo.value = {};
+    });
+});
+
+function validatorBase64(v: { consensus_pubkey: Key }) {
+  try {
+    return toBase64(fromHex(consensusPubkeyToHexAddress(v.consensus_pubkey)));
+  } catch (e) {
+    return '';
+  }
+}
+
+const signingFor = (v: { consensus_pubkey: Key }) => signingInfo.value[validatorBase64(v)];
+
+const missedBlocks = (v: { consensus_pubkey: Key }) => {
+  const info = signingFor(v);
+  return info ? Number(info.missed_blocks_counter) : undefined;
+};
+
+const uptimeNumber = (v: { consensus_pubkey: Key }) => {
+  const info = signingFor(v);
+  const window = Number(slashing.value?.signed_blocks_window || 0);
+  if (info && window > 0) {
+    return (window - Number(info.missed_blocks_counter)) / window;
+  }
+  return undefined;
+};
+
+const uptimeText = (v: { consensus_pubkey: Key }) => {
+  const u = uptimeNumber(v);
+  return u === undefined ? '-' : format.percent(u);
+};
+
+const uptimeColor = (v: { consensus_pubkey: Key }) => {
+  const u = uptimeNumber(v);
+  if (u === undefined) return 'text-gray-400';
+  if (u >= 0.99) return 'text-success';
+  if (u >= 0.95) return 'text-warning';
+  return 'text-error';
+};
+
+const missedColor = (v: { consensus_pubkey: Key }) => {
+  const m = missedBlocks(v);
+  if (m === undefined) return 'text-gray-400';
+  return m > 10 ? 'text-error' : 'text-success';
+};
+
+const totalTokens = computed(() =>
+  staking.validators.reduce((s, v) => s + Number(v.tokens || 0), 0)
+);
+
+// Voting power distribution: cumulative consensus power held by the largest validators.
+const powerDistribution = computed(() => {
+  const total = totalTokens.value;
+  if (!total || staking.validators.length === 0) return [];
+  const buckets = [
+    { label: 'Top 5', count: 5 },
+    { label: 'Top 10', count: 10 },
+    { label: 'Top 20', count: 20 },
+  ];
+  return buckets
+    .filter((b) => staking.validators.length >= b.count)
+    .map((b) => {
+      let sum = 0;
+      for (let i = 0; i < b.count; i++) {
+        sum += Number(staking.validators[i]?.tokens || 0);
+      }
+      const ratio = sum / total;
+      return { label: b.label, percent: numeralPercent(ratio), width: Math.min(100, ratio * 100) };
+    });
+});
+
+function numeralPercent(v: number) {
+  return format.percent(v);
+}
+
+const nakamoto = computed(() => {
+  const total = totalTokens.value;
+  if (!total || staking.validators.length === 0) return 0;
+  let sum = 0;
+  for (let i = 0; i < staking.validators.length; i++) {
+    sum += Number(staking.validators[i]?.delegator_shares || 0);
+    if (sum / total > 0.33) {
+      return i + 1;
+    }
+  }
+  return staking.validators.length;
 });
 
 async function fetchChange(blockWindow: number = 14400) {
@@ -270,6 +372,35 @@ loadAvatars();
       </div>
     </div>
 
+    <div
+      v-if="powerDistribution.length"
+      class="rounded-lg border border-[#3a3b4d] shadow-sm mt-4 overflow-hidden"
+      style="
+        background: linear-gradient(135deg, rgba(96, 165, 250, 0.08), rgba(139, 92, 246, 0.05)), var(--bryanlabs-card);
+      "
+    >
+      <div class="flex items-center justify-between px-4 pt-4 pb-1">
+        <div class="flex items-center gap-2">
+          <div class="h-6 w-1 rounded bg-bryanlabs-gradient"></div>
+          <span class="text-lg font-semibold text-main">{{ $t('staking.voting_power') }} Distribution</span>
+        </div>
+        <div class="text-sm text-gray-500 dark:text-gray-400">
+          Nakamoto coefficient: <span class="font-semibold text-main">{{ nakamoto }}</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div v-for="(b, i) in powerDistribution" :key="i" class="bg-base-100 rounded-lg border border-[#3a3b4d] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-gray-500 dark:text-gray-400">{{ b.label }}</span>
+            <span class="text-sm font-bold text-main">{{ b.percent }}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-base-300 overflow-hidden">
+            <div class="h-2 rounded-full bg-bryanlabs-gradient" :style="{ width: b.width + '%' }"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div>
       <div class="flex items-center justify-between py-1">
         <div class="tabs tabs-boxed bg-transparent">
@@ -299,6 +430,8 @@ loadAvatars();
                 <th scope="col" class="text-right uppercase">{{ $t('staking.voting_power') }}</th>
                 <th scope="col" class="text-right uppercase">{{ $t('staking.24h_changes') }}</th>
                 <th scope="col" class="text-right uppercase">{{ $t('staking.commission') }}</th>
+                <th scope="col" class="text-right uppercase">{{ $t('module.uptime') }}</th>
+                <th scope="col" class="text-right uppercase">{{ $t('uptime.missed') }}</th>
                 <th scope="col" class="text-center uppercase">{{ $t('staking.actions') }}</th>
               </tr>
             </thead>
@@ -306,7 +439,7 @@ loadAvatars();
               <tr
                 v-for="({ v, rank, logo }, i) in list"
                 :key="v.operator_address"
-                class="hover:bg-gray-100 dark:hover:bg-[#384059]"
+                class="hover:bg-gray-100 dark:hover:bg-[#2a2b3d]"
               >
                 <!-- 👉 rank -->
                 <td>
@@ -380,6 +513,14 @@ loadAvatars();
                 <!-- 👉 commission -->
                 <td class="text-right text-xs">
                   {{ format.formatCommissionRate(v.commission?.commission_rates?.rate) }}
+                </td>
+                <!-- 👉 uptime -->
+                <td class="text-right text-xs" :class="uptimeColor(v)">
+                  {{ uptimeText(v) }}
+                </td>
+                <!-- 👉 missed blocks -->
+                <td class="text-right text-xs" :class="missedColor(v)">
+                  {{ missedBlocks(v) === undefined ? '-' : missedBlocks(v) }}
                 </td>
                 <!-- 👉 Action -->
                 <td class="text-center">

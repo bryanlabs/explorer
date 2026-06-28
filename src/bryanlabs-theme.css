@@ -1,19 +1,29 @@
-/* BryanLabs color palette for easy reference and maintainability */
+/* Bryanlabs unified brand palette. Source of truth for shared design tokens. */
 :root {
-  --bryanlabs-green: #3fb68b;
-  --bryanlabs-dark: #171d30;
-  --bryanlabs-blue: #00b2ff;
-  --bryanlabs-black: #11181f;
-  --bryanlabs-white: #ffffff;
-  --bryanlabs-gray: #252d37;
+  --bryanlabs-blue: #60a5fa;
+  --bryanlabs-purple: #8b5cf6;
+  --bryanlabs-dark: #1a1b26;
+  --bryanlabs-black: #1a1b26;
+  --bryanlabs-white: #e0e7ff;
+  --bryanlabs-gray: #2a2b3d;
+
+  --bryanlabs-green: #60a5fa;
+
+  --bryanlabs-bg: #1a1b26;
+  --bryanlabs-card: #242538;
+  --bryanlabs-muted: #2a2b3d;
+  --bryanlabs-border: #3a3b4d;
+  --bryanlabs-foreground: #e0e7ff;
+
+  --bryanlabs-gradient: linear-gradient(135deg, #60a5fa 0%, #8b5cf6 100%);
 }
 
 html[data-theme='dark'] {
   --bryanlabs-main-bg: var(--bryanlabs-dark);
-  --bryanlabs-main-text: var(--bryanlabs-white);
+  --bryanlabs-main-text: var(--bryanlabs-foreground);
 }
 
 html[data-theme='light'] {
-  --bryanlabs-main-bg: var(--bryanlabs-white);
-  --bryanlabs-main-text: var(--bryanlabs-black);
+  --bryanlabs-main-bg: #f8fafc;
+  --bryanlabs-main-text: #1e293b;
 }

@@ -109,7 +109,7 @@ const messages = computed(() => {
     <div v-if="tx.tx_response" class="bg-base-100 px-4 pt-3 pb-4 rounded shadow mb-4">
       <h2 class="card-title truncate mb-2">{{ $t('account.messages') }}: ({{ messages.length }})</h2>
       <div v-for="(msg, i) in messages">
-        <div class="border border-slate-400 rounded-md mt-4">
+        <div class="border border-[#3a3b4d] rounded-md mt-4">
           <DynamicComponent :value="msg" />
         </div>
       </div>

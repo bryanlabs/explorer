@@ -1,0 +1,21 @@
+{
+    "chain_name": "cosmoshub-testnet",
+    "registry_name": "Cosmos Hub Testnet",
+    "coingecko": "cosmos",
+    "api": ["https://rest.provider-sentry-01.rs-testnet.polypore.xyz"],
+    "rpc": ["https://rpc.provider-sentry-01.rs-testnet.polypore.xyz"],
+    "snapshot_provider": "",
+    "sdk_version": "v0.50.9",
+    "coin_type": "118",
+    "min_tx_fee": "5000",
+    "addr_prefix": "cosmos",
+    "logo": "/gaia-atom.png",
+    "theme_color": "#5E72E4",
+    "assets": [{
+        "base": "uatom",
+        "symbol": "ATOM",
+        "exponent": "6",
+        "coingecko_id": "cosmos",
+        "logo": "/gaia-atom.png"
+    }]
+}

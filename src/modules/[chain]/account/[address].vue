@@ -380,7 +380,7 @@ function mapAmount(events: { type: string; attributes: { key: string; value: str
           </thead>
           <tbody class="text-sm" v-for="(v, index) in unbonding" :key="index">
             <tr>
-              <td class="text-caption text-primary py-3 bg-slate-200" colspan="10">
+              <td class="text-caption text-primary py-3 bg-slate-200 dark:bg-[#2a2b3d]" colspan="10">
                 <RouterLink :to="`/${chain}/staking/${v.validator_address}`">{{ v.validator_address }}</RouterLink>
               </td>
             </tr>
